@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaTone AI — Skin Analysis Built for Melanin-Rich Skin</title>
+<meta name="description" content="Free AI-powered skin analysis trained with African and melanin-rich skin in mind. Get a personalized AM/PM skincare routine in seconds — your photo never leaves your device.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="brand-mark">✨</div>
+      <div>
+        DermaTone AI
+        <small>Skin Analysis</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#mission">Why melanin-first</a>
+      <a href="#how">How it works</a>
+      <a href="#analyzer">Analyzer</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#pricing" class="btn btn-outline btn-sm">Pricing</a>
+      <a href="#analyzer" class="btn btn-primary btn-sm">Start Free Analysis</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div id="demo-flag" class="demo-flag hidden">
+  ⭐ Premium demo active <button id="exit-premium">exit</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">🌍 Built for deeper skin tones</span>
+      <h1>AI skin analysis that finally <span class="gradient-text">understands melanin-rich skin.</span></h1>
+      <p class="lead">Upload a selfie and get an instant, tone-aware breakdown of hyperpigmentation, texture, redness and oiliness — plus a personalized AM/PM routine. Analysis runs right in your browser, so your photo never gets uploaded anywhere.</p>
+      <div class="hero-actions">
+        <a href="#analyzer" class="btn btn-primary">Start Free Analysis</a>
+        <a href="#how" class="btn btn-outline">See how it works</a>
+      </div>
+      <div class="hero-trust">
+        <span>🔒 Photos processed on-device</span>
+        <span>⚡ Results in seconds</span>
+        <span>🩶 No account needed for free plan</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="scan-card">
+        <div class="scan-face"></div>
+        <div class="scan-line"></div>
+        <div class="scan-dot" style="top:28%; left:34%;"></div>
+        <div class="scan-dot" style="top:44%; left:62%; animation-delay:.4s;"></div>
+        <div class="scan-dot" style="top:60%; left:40%; animation-delay:.8s;"></div>
+        <div class="scan-dot" style="top:70%; left:58%; animation-delay:1.2s;"></div>
+        <div class="badge-float">100% Free<br><small>no account needed</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="feature-strip">
+      <div class="feature-item">
+        <div class="icon-circle">🧠</div>
+        <div><h4>Tone-aware AI insights</h4><p>Calibrated across the full depth of skin tones, not just lighter ones.</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="icon-circle">🧴</div>
+        <div><h4>Personalized routine</h4><p>AM/PM steps and ingredients matched to what your skin actually shows.</p></div>
+      </div>
+      <div class="feature-item">
+        <div class="icon-circle">⏱️</div>
+        <div><h4>Results in ~15 seconds</h4><p>No waiting on a lab or a server — the analysis runs locally, instantly.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MISSION / WHY ============ -->
+<section id="mission">
+  <div class="container mission-grid">
+    <div>
+      <span class="eyebrow">Why we built this</span>
+      <h2 style="margin:14px 0;">Most skin apps were never trained on skin like ours.</h2>
+      <p style="color:var(--text-muted);">Mainstream skin-analysis tools are overwhelmingly benchmarked on lighter skin tones, so they under-detect hyperpigmentation, misread redness, and default to advice that ignores how melanin-rich skin actually scars, tones and heals. DermaTone AI puts African and melanin-rich skin at the center, not as an afterthought.</p>
+      <ul class="mission-list">
+        <li><span class="check">✓</span><div><b>Post-inflammatory hyperpigmentation, not just "acne."</b><span class="detail">We flag dark marks left behind by breakouts — the #1 concern reported by melanin-rich skin.</span></div></li>
+        <li><span class="check">✓</span><div><b>SPF myth-busting, built in.</b><span class="detail">"Black doesn't crack" isn't sun protection. Every routine includes daily broad-spectrum SPF guidance.</span></div></li>
+        <li><span class="check">✓</span><div><b>Gentler actives by default.</b><span class="detail">We favor azelaic and mandelic acid over harsher exfoliants that are more likely to trigger dark spots.</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0;">Calibrated across the full tone spectrum</h4>
+      <p style="color:var(--text-dim); font-size:0.9rem;">Every analysis starts by placing your skin on a 10-shade scale (inspired by the Monk Skin Tone Scale) — so recommendations are never one-size-fits-all.</p>
+      <div class="tone-scale" id="tone-scale-preview"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Process</span>
+      <h2>Three steps to your routine</h2>
+      <p>No sign-up required to try it. Takes less time than making your coffee.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Upload a selfie</h3>
+        <p>Well-lit, makeup-free, face centered in frame. Or drop in an existing photo.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>AI reads your skin</h3>
+        <p>We analyze tone, hyperpigmentation, redness, texture and oiliness right in your browser.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Get your routine</h3>
+        <p>A tailored AM/PM plan with the ingredients that matter for your top concerns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALYZER ============ -->
+<section id="analyzer">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Try it now</span>
+      <h2>Your free AI skin analysis</h2>
+      <p>Your photo is analyzed locally on your device using on-screen computer-vision — nothing is uploaded to a server.</p>
+    </div>
+
+    <div class="analyzer-shell">
+      <div class="analyzer-grid">
+        <!-- Left: upload / preview -->
+        <div>
+          <div id="upload-zone" class="upload-zone">
+            <div class="icon-circle">📷</div>
+            <h4>Drop a photo or click to upload</h4>
+            <p>JPG or PNG. Face centered, good lighting works best.</p>
+            <button class="btn btn-primary btn-sm" id="choose-file-btn" type="button">Choose photo</button>
+            <input type="file" id="file-input" accept="image/*" capture="user">
+          </div>
+
+          <div id="preview-block" class="hidden">
+            <div class="preview-wrap">
+              <canvas id="preview-canvas"></canvas>
+              <div class="face-guide"></div>
+            </div>
+            <div class="preview-actions">
+              <button class="btn btn-primary btn-block" id="analyze-btn">Analyze my skin</button>
+              <button class="btn btn-ghost" id="retake-btn" title="Choose a different photo">↺</button>
+            </div>
+            <div id="analyze-progress" class="analyze-progress hidden">
+              <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+              <p id="progress-label">Reading tone &amp; texture…</p>
+            </div>
+          </div>
+
+          <div class="privacy-note">
+            🔒 <span>Your photo is processed entirely in-browser with canvas pixel analysis. It is never uploaded, stored, or sent to any server.</span>
+          </div>
+        </div>
+
+        <!-- Right: results -->
+        <div class="results-panel">
+          <div id="results-empty" class="card" style="text-align:center; color:var(--text-dim);">
+            <div style="font-size:2rem; margin-bottom:10px;">🪄</div>
+            <p style="margin:0;">Upload a photo and hit <b>Analyze</b> to see your tone-aware skin report and routine here.</p>
+          </div>
+
+          <div id="results-content" class="hidden" style="display:flex; flex-direction:column; gap:26px;">
+            <!-- Tone -->
+            <div class="card">
+              <div class="tone-result">
+                <div class="tone-chip" id="tone-chip"></div>
+                <div>
+                  <h3 id="tone-label">—</h3>
+                  <p id="tone-desc">—</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Concerns -->
+            <div class="card">
+              <h4 style="margin-top:0;">Skin concern breakdown</h4>
+              <div class="concern-grid" id="concern-grid"></div>
+            </div>
+
+            <!-- Upsell -->
+            <div class="upsell-banner" id="upsell-banner">
+              <div>
+                <h5>Unlock your full analysis</h5>
+                <p>Go Premium for the complete concern breakdown, ingredient-level routine, progress tracking &amp; a downloadable report.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="upsell-btn">Go Premium</button>
+            </div>
+
+            <!-- Routine -->
+            <div class="card">
+              <h4 style="margin-top:0;">Your personalized routine</h4>
+              <div class="routine-cols">
+                <div class="routine-col">
+                  <h4>☀️ Morning</h4>
+                  <div id="routine-am"></div>
+                </div>
+                <div class="routine-col">
+                  <h4>🌙 Evening</h4>
+                  <div id="routine-pm"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-outline btn-sm" id="print-btn">Download / Print report</button>
+              <button class="btn btn-ghost btn-sm" id="rescan-btn">Analyze another photo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Plans</span>
+      <h2>Free to start. Deeper insight when you're ready.</h2>
+      <p>No credit card needed to try the free plan.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0</div>
+        <p class="plan-desc">A solid first read on your skin, no account required.</p>
+        <ul class="plan-features">
+          <li><span class="tick">✓</span> Skin tone placement on the 10-shade scale</li>
+          <li><span class="tick">✓</span> Top skin concern identified</li>
+          <li><span class="tick">✓</span> Basic 3-step AM/PM routine</li>
+          <li><span class="tick">✓</span> Unlimited on-device analyses</li>
+          <li class="na"><span class="tick na">–</span> Full concern breakdown (4 metrics)</li>
+          <li class="na"><span class="tick na">–</span> Ingredient-level routine &amp; product types</li>
+          <li class="na"><span class="tick na">–</span> Progress tracking over time</li>
+          <li class="na"><span class="tick na">–</span> Downloadable PDF report</li>
+        </ul>
+        <a href="#analyzer" class="btn btn-outline btn-block">Start Free</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">$7.99 <span>/ month</span></div>
+        <p class="plan-desc">The full picture — and a routine that actually adjusts to it.</p>
+        <ul class="plan-features">
+          <li><span class="tick">✓</span> Everything in Free</li>
+          <li><span class="tick">✓</span> Full 4-metric concern breakdown with severity scores</li>
+          <li><span class="tick">✓</span> Ingredient-level AM/PM routine with product types</li>
+          <li><span class="tick">✓</span> Save &amp; track analyses over time</li>
+          <li><span class="tick">✓</span> Downloadable / printable skin report</li>
+          <li><span class="tick">✓</span> Early access to new skin concerns as we add them</li>
+        </ul>
+        <button class="btn btn-primary btn-block" id="pricing-upgrade-btn">Go Premium</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Good to know</span>
+      <h2>Questions people ask us</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Is this a medical diagnosis? <span class="chev">+</span></button>
+        <div class="faq-a">No. DermaTone AI uses computer-vision heuristics (color, tone and texture analysis) to give you a general read on your skin and routine suggestions — it is not a dermatological diagnosis. Please see a board-certified dermatologist for any persistent, painful, or changing skin concern.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I really need sunscreen with deeper skin? <span class="chev">+</span></button>
+        <div class="faq-a">Yes. Melanin offers some natural protection but not enough to prevent UV damage, premature aging, or — importantly — worsening of hyperpigmentation and dark marks. Daily broad-spectrum SPF 30+ is in every routine we generate.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Where does my photo go? <span class="chev">+</span></button>
+        <div class="faq-a">Nowhere. The analysis runs entirely in your browser using the HTML canvas — your photo is never uploaded to a server, stored, or shared. Refreshing the page clears it completely.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's the difference between Free and Premium? <span class="chev">+</span></button>
+        <div class="faq-a">Free gives you your skin tone placement, your single biggest concern, and a basic 3-step routine. Premium unlocks the full 4-metric concern breakdown (hyperpigmentation, redness, texture, oiliness/dryness), an ingredient-level routine, progress tracking, and a downloadable report.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I cancel Premium anytime? <span class="chev">+</span></button>
+        <div class="faq-a">Yes, Premium is billed monthly with no long-term commitment. This demo build simulates the upgrade locally so you can preview the experience — no payment is actually collected.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="margin-bottom:10px;">
+          <div class="brand-mark">✨</div>
+          <div>DermaTone AI<small>Skin Analysis</small></div>
+        </div>
+        <p>AI skin analysis and routine guidance built with African and melanin-rich skin at the center, not the edge case.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h6>Product</h6>
+          <ul>
+            <li><a href="#analyzer">Analyzer</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>Company</h6>
+          <ul>
+            <li><a href="#mission">Our mission</a></li>
+            <li><a href="#how">How it works</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DermaTone AI. Not a substitute for professional dermatological advice.</span>
+      <span>Made for melanin-rich skin, first.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ PREMIUM MODAL ============ -->
+<div class="modal-backdrop hidden" id="premium-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <span class="eyebrow">Premium</span>
+    <h3>Unlock your full skin report</h3>
+    <ul class="check-list">
+      <li>✅ Full 4-metric concern breakdown with severity</li>
+      <li>✅ Ingredient-level AM/PM routine</li>
+      <li>✅ Save &amp; compare analyses over time</li>
+      <li>✅ Downloadable / printable report</li>
+    </ul>
+    <button class="btn btn-primary btn-block" id="confirm-upgrade-btn">Continue — Demo Mode (no payment)</button>
+    <p class="fine-print">This is a portfolio/demo build: no real payment is processed. Clicking above simply unlocks the Premium view locally in your browser so you can preview the experience. In production this would connect to a real billing provider.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
